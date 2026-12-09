@@ -30,16 +30,20 @@ function safeNext(next: unknown) {
 }
 
 export const Route = createFileRoute("/")({
-  validateSearch: (s: Record<string, unknown>): { next?: string } =>
-    typeof s["next"] === "string" ? { next: s["next"] } : {},
+  validateSearch: (s: Record<string, unknown>): { next?: string; modo?: "cadastro" } => ({
+    ...(typeof s["next"] === "string" ? { next: s["next"] } : {}),
+    ...(s["modo"] === "cadastro" ? { modo: "cadastro" as const } : {}),
+  }),
   head: () => ({
     meta: [
-      { title: "Entrar · PediFlux" },
+      { title: "PediFlux: sistema para pediatras | Entrar ou criar conta" },
       {
         name: "description",
-        content: "Acesse o PediFlux: agenda, prontuário e curvas de crescimento para pediatras.",
+        content:
+          "PediFlux é o sistema de gestão para consultórios pediátricos: agenda, prontuário e curvas de crescimento da OMS. Entre ou teste 7 dias grátis.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://pediflux.com/" }],
   }),
   component: LoginPage,
 });
@@ -64,8 +68,8 @@ const HIGHLIGHTS = [
 
 function LoginPage() {
   const navigate = useNavigate();
-  const { next } = Route.useSearch();
-  const [mode, setMode] = useState<Mode>("login");
+  const { next, modo } = Route.useSearch();
+  const [mode, setMode] = useState<Mode>(modo === "cadastro" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -259,11 +263,23 @@ function LoginPage() {
             clínica
           </p>
         </div>
-        <p className="mt-6 text-center text-xs text-muted-foreground">
+        <nav
+          aria-label="Mais sobre o PediFlux"
+          className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-center text-xs text-muted-foreground"
+        >
+          <a href="/sobre" className="hover:text-navy hover:underline">
+            Sobre o PediFlux
+          </a>
+          <a href="/blog" className="hover:text-navy hover:underline">
+            Blog
+          </a>
           <a href="/planos" className="hover:text-navy hover:underline">
             Planos e preços
           </a>
-        </p>
+          <a href="/parceiros" className="hover:text-navy hover:underline">
+            Parceiros
+          </a>
+        </nav>
       </main>
     </div>
   );

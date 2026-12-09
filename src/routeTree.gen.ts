@@ -12,16 +12,25 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as BemVindoRouteImport } from './routes/bem-vindo'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as NovaSenhaRouteImport } from './routes/nova-senha'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as ParceirosRouteImport } from './routes/parceiros'
 import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AppAgendaRouteImport } from './routes/_app/agenda'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
 import { Route as AppHojeRouteImport } from './routes/_app/hoje'
 import { Route as AgendarSlugRouteImport } from './routes/agendar/$slug'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PTokenRouteImport } from './routes/p/$token'
 import { Route as AppPacientesIndexRouteImport } from './routes/_app/pacientes/index'
 import { Route as AppPacientesIdRouteImport } from './routes/_app/pacientes/$id'
+import { Route as BlogCategoriaIdRouteImport } from './routes/blog.categoria.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,6 +46,16 @@ const BemVindoRoute = BemVindoRouteImport.update({
   path: '/bem-vindo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NovaSenhaRoute = NovaSenhaRouteImport.update({
   id: '/nova-senha',
   path: '/nova-senha',
@@ -47,9 +66,29 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
   path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParceirosRoute = ParceirosRouteImport.update({
+  id: '/parceiros',
+  path: '/parceiros',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppAgendaRoute = AppAgendaRouteImport.update({
@@ -72,6 +111,16 @@ const AgendarSlugRoute = AgendarSlugRouteImport.update({
   path: '/agendar/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PTokenRoute = PTokenRouteImport.update({
   id: '/p/$token',
   path: '/p/$token',
@@ -87,33 +136,56 @@ const AppPacientesIdRoute = AppPacientesIdRouteImport.update({
   path: '/pacientes/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const BlogCategoriaIdRoute = BlogCategoriaIdRouteImport.update({
+  id: '/blog/categoria/$id',
+  path: '/blog/categoria/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bem-vindo': typeof BemVindoRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/obrigado': typeof ObrigadoRoute
+  '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/agenda': typeof AppAgendaRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/hoje': typeof AppHojeRoute
   '/agendar/$slug': typeof AgendarSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/p/$token': typeof PTokenRoute
+  '/blog/': typeof BlogIndexRoute
   '/pacientes/$id': typeof AppPacientesIdRoute
+  '/blog/categoria/$id': typeof BlogCategoriaIdRoute
   '/pacientes/': typeof AppPacientesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bem-vindo': typeof BemVindoRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/obrigado': typeof ObrigadoRoute
+  '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/agenda': typeof AppAgendaRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/hoje': typeof AppHojeRoute
   '/agendar/$slug': typeof AgendarSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/p/$token': typeof PTokenRoute
+  '/blog': typeof BlogIndexRoute
   '/pacientes/$id': typeof AppPacientesIdRoute
+  '/blog/categoria/$id': typeof BlogCategoriaIdRoute
   '/pacientes': typeof AppPacientesIndexRoute
 }
 export interface FileRoutesById {
@@ -121,15 +193,24 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/bem-vindo': typeof BemVindoRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nova-senha': typeof NovaSenhaRoute
   '/obrigado': typeof ObrigadoRoute
+  '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/_app/agenda': typeof AppAgendaRoute
   '/_app/configuracoes': typeof AppConfiguracoesRoute
   '/_app/hoje': typeof AppHojeRoute
   '/agendar/$slug': typeof AgendarSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/p/$token': typeof PTokenRoute
+  '/blog/': typeof BlogIndexRoute
   '/_app/pacientes/$id': typeof AppPacientesIdRoute
+  '/blog/categoria/$id': typeof BlogCategoriaIdRoute
   '/_app/pacientes/': typeof AppPacientesIndexRoute
 }
 export interface FileRouteTypes {
@@ -137,44 +218,71 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bem-vindo'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/nova-senha'
     | '/obrigado'
+    | '/parceiros'
     | '/planos'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/sobre'
     | '/agenda'
     | '/configuracoes'
     | '/hoje'
     | '/agendar/$slug'
+    | '/blog/$slug'
     | '/p/$token'
+    | '/blog/'
     | '/pacientes/$id'
+    | '/blog/categoria/$id'
     | '/pacientes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bem-vindo'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/nova-senha'
     | '/obrigado'
+    | '/parceiros'
     | '/planos'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/sobre'
     | '/agenda'
     | '/configuracoes'
     | '/hoje'
     | '/agendar/$slug'
+    | '/blog/$slug'
     | '/p/$token'
+    | '/blog'
     | '/pacientes/$id'
+    | '/blog/categoria/$id'
     | '/pacientes'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/bem-vindo'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/nova-senha'
     | '/obrigado'
+    | '/parceiros'
     | '/planos'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/sobre'
     | '/_app/agenda'
     | '/_app/configuracoes'
     | '/_app/hoje'
     | '/agendar/$slug'
+    | '/blog/$slug'
     | '/p/$token'
+    | '/blog/'
     | '/_app/pacientes/$id'
+    | '/blog/categoria/$id'
     | '/_app/pacientes/'
   fileRoutesById: FileRoutesById
 }
@@ -182,11 +290,20 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   BemVindoRoute: typeof BemVindoRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   NovaSenhaRoute: typeof NovaSenhaRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  ParceirosRoute: typeof ParceirosRoute
   PlanosRoute: typeof PlanosRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SobreRoute: typeof SobreRoute
   AgendarSlugRoute: typeof AgendarSlugRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   PTokenRoute: typeof PTokenRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  BlogCategoriaIdRoute: typeof BlogCategoriaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +329,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BemVindoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nova-senha': {
       id: '/nova-senha'
       path: '/nova-senha'
@@ -226,11 +357,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parceiros': {
+      id: '/parceiros'
+      path: '/parceiros'
+      fullPath: '/parceiros'
+      preLoaderRoute: typeof ParceirosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos': {
       id: '/planos'
       path: '/planos'
       fullPath: '/planos'
       preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/agenda': {
@@ -261,6 +420,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgendarSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/p/$token': {
       id: '/p/$token'
       path: '/p/$token'
@@ -281,6 +454,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/pacientes/$id'
       preLoaderRoute: typeof AppPacientesIdRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/blog/categoria/$id': {
+      id: '/blog/categoria/$id'
+      path: '/blog/categoria/$id'
+      fullPath: '/blog/categoria/$id'
+      preLoaderRoute: typeof BlogCategoriaIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -307,11 +487,20 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   BemVindoRoute: BemVindoRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   NovaSenhaRoute: NovaSenhaRoute,
   ObrigadoRoute: ObrigadoRoute,
+  ParceirosRoute: ParceirosRoute,
   PlanosRoute: PlanosRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SobreRoute: SobreRoute,
   AgendarSlugRoute: AgendarSlugRoute,
+  BlogSlugRoute: BlogSlugRoute,
   PTokenRoute: PTokenRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  BlogCategoriaIdRoute: BlogCategoriaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

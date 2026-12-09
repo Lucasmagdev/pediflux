@@ -1,14 +1,52 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# PediFlux. Páginas públicas (blog, sobre, parceiros, planos) liberadas para buscadores e assistentes de IA.
+# As áreas logadas e os links privados de famílias não devem ser indexados.
 
 User-agent: *
 Allow: /
+Disallow: /hoje
+Disallow: /agenda
+Disallow: /pacientes
+Disallow: /configuracoes
+Disallow: /bem-vindo
+Disallow: /nova-senha
+Disallow: /obrigado
+Disallow: /p/
+Disallow: /agendar/
+
+# Assistentes e buscadores de IA: bem-vindos nas páginas públicas.
+User-agent: GPTBot
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /p/
+Disallow: /agendar/
+
+Sitemap: https://pediflux.com/sitemap.xml
