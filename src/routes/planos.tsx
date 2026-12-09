@@ -2,20 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/pediflux/Logo";
+import { pageHead } from "@/components/public/seo";
 import { Button } from "@/components/ui/button";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/planos")({
-  head: () => ({
-    meta: [
-      { title: "Planos e preços · PediFlux" },
-      {
-        name: "description",
-        content: "Agenda, prontuário e curvas de crescimento para pediatras. Escolha seu plano.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Planos e preços do PediFlux",
+      description:
+        "Planos do PediFlux a partir de R$ 79 por mês: agenda, prontuário e curvas de crescimento da OMS para pediatras. Teste grátis por 7 dias, sem cartão.",
+      path: "/planos",
+    }),
   component: PlansPage,
 });
 
