@@ -1,3 +1,5 @@
+import { EXTRAS_A } from "./extras-a";
+import { EXTRAS_B } from "./extras-b";
 import { agenda } from "./posts/agenda";
 import { comunicacao } from "./posts/comunicacao";
 import { crescer } from "./posts/crescer";
@@ -11,7 +13,9 @@ import { CATEGORIES, type CategoryId, type Post } from "./types";
 export { CATEGORIES, categoryById } from "./types";
 export type { Category, CategoryId, Faq, Post, Section } from "./types";
 
-/** Os 50 artigos, agrupados na ordem das categorias. */
+const EXTRAS = { ...EXTRAS_A, ...EXTRAS_B };
+
+/** Os 50 artigos, agrupados na ordem das categorias, já com a seção prática extra de cada um. */
 export const POSTS: Post[] = [
   ...gestao,
   ...agenda,
@@ -21,7 +25,7 @@ export const POSTS: Post[] = [
   ...comunicacao,
   ...software,
   ...crescer,
-];
+].map((p) => (EXTRAS[p.slug] ? { ...p, sections: [...p.sections, ...EXTRAS[p.slug]!] } : p));
 
 const BY_SLUG = new Map(POSTS.map((p) => [p.slug, p]));
 

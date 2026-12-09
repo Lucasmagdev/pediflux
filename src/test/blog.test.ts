@@ -16,6 +16,20 @@ describe("blog PediFlux", () => {
     expect(new Set(POSTS.map((p) => p.description)).size).toBe(POSTS.length);
   });
 
+  it("títulos de seção não se repetem dentro do artigo (os links do sumário dependem disso)", () => {
+    const anchor = (h: string) =>
+      h
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+    for (const p of POSTS) {
+      const ids = p.sections.map((x) => anchor(x.h));
+      expect(new Set(ids).size, p.slug).toBe(ids.length);
+      expect(ids.includes("perguntas-frequentes"), p.slug).toBe(false);
+    }
+  });
+
   it("slugs são seguros para URL", () => {
     for (const p of POSTS) expect(p.slug, p.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
@@ -41,7 +55,8 @@ describe("blog PediFlux", () => {
       expect(p.sections.length, p.slug).toBeGreaterThanOrEqual(4);
       expect(p.faq.length, p.slug).toBeGreaterThanOrEqual(2);
       expect(p.cta.length, p.slug).toBeGreaterThan(30);
-      expect(wordCount(p), p.slug).toBeGreaterThanOrEqual(240);
+      expect(wordCount(p), p.slug).toBeGreaterThanOrEqual(290);
+      expect(p.sections.length, p.slug).toBeGreaterThanOrEqual(5);
     }
   });
 
