@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/pediflux/Logo";
+import { trackPixel } from "@/components/MetaPixel";
 import { pageHead } from "@/components/public/seo";
 import { PRICE_FROM, PRICES } from "@/content/site";
 import { Button } from "@/components/ui/button";
@@ -178,7 +179,17 @@ function PlansPage() {
                   asChild={!!row?.checkout_url}
                 >
                   {row?.checkout_url ? (
-                    <a href={row.checkout_url} rel="noreferrer">
+                    <a
+                      href={row.checkout_url}
+                      rel="noreferrer"
+                      onClick={() =>
+                        trackPixel("InitiateCheckout", {
+                          content_name: `${t.name} ${interval === "year" ? "anual" : "mensal"}`,
+                          value: price,
+                          currency: "BRL",
+                        })
+                      }
+                    >
                       Assinar {t.name}
                     </a>
                   ) : (
