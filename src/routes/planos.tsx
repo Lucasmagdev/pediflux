@@ -72,8 +72,8 @@ const TIERS: {
   },
 ];
 
-// Valores de referência (usados até o banco responder; o checkout só abre com o link do banco).
-const FALLBACK: Record<Tier, Record<Interval, number>> = PRICES;
+// Preço exibido vem do código (PRICES, igual ao Mercado Pago). Do banco só vem o link de checkout.
+const PRICE: Record<Tier, Record<Interval, number>> = PRICES;
 
 const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
@@ -139,7 +139,7 @@ function PlansPage() {
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {TIERS.map((t) => {
             const row = get(t.tier);
-            const price = row?.amount ?? FALLBACK[t.tier][interval];
+            const price = PRICE[t.tier][interval];
             const monthly = interval === "year" ? price / 12 : price;
             return (
               <section
