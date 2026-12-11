@@ -1,4 +1,4 @@
-import { absUrl, SITE } from "@/content/site";
+import { absUrl, PRICES, SITE } from "@/content/site";
 
 interface HeadInput {
   /** Título da aba/resultado de busca, sem o sufixo da marca. */
@@ -88,7 +88,8 @@ export const SOFTWARE_LD = {
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "BRL",
-    lowPrice: "79",
+    lowPrice: String(PRICES.essencial.month),
+    highPrice: String(PRICES.pro.month),
     offerCount: 3,
     url: absUrl("/planos"),
   },

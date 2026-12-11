@@ -1,3 +1,4 @@
+import { PRICE_FROM } from "../../site";
 import { s, so, type Post } from "../types";
 
 export const software: Post[] = [
@@ -129,7 +130,7 @@ export const software: Post[] = [
         "Um plano barato que não tem as curvas de crescimento pode sair mais caro se você precisar de uma ferramenta paralela. Um plano caro com 80% de recursos inúteis também não compensa.",
       ]),
       s("Um exemplo transparente", [
-        `O PediFlux tem três planos mensais a partir de R$ 79 (Essencial, Plus e Pro), com desconto no pagamento anual, e 7 dias de teste grátis. O portal da família entra a partir do plano Plus. Os valores atuais estão na página de planos.`,
+        `O PediFlux tem três planos mensais a partir de ${PRICE_FROM} (Essencial, Plus e Pro), com 2 meses de desconto no pagamento anual, e 7 dias de teste grátis. O portal da família entra a partir do plano Plus. Os valores atuais estão na página de planos.`,
         "Para a escolha em si, veja [como escolher um sistema para pediatra](/blog/como-escolher-sistema-para-pediatra).",
       ]),
     ],
@@ -143,7 +144,7 @@ export const software: Post[] = [
         a: "Pergunte antes de contratar. Em alguns serviços você perde o acesso; em outros, a conta passa a funcionar só para leitura. O ideal é poder exportar seus dados.",
       },
     ],
-    cta: "Veja os planos do PediFlux na página de planos: a partir de R$ 79 por mês, com 7 dias grátis para testar.",
+    cta: `Veja os planos do PediFlux na página de planos: a partir de ${PRICE_FROM} por mês, com 7 dias grátis para testar.`,
     related: [
       "como-escolher-sistema-para-pediatra",
       "perguntas-para-fazer-antes-de-contratar-software-medico",

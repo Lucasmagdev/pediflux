@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/pediflux/Logo";
 import { pageHead } from "@/components/public/seo";
+import { PRICE_FROM, PRICES } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
@@ -11,8 +12,7 @@ export const Route = createFileRoute("/planos")({
   head: () =>
     pageHead({
       title: "Planos e preços do PediFlux",
-      description:
-        "Planos do PediFlux a partir de R$ 79 por mês: agenda, prontuário e curvas de crescimento da OMS para pediatras. Teste grátis por 7 dias, sem cartão.",
+      description: `Planos do PediFlux a partir de ${PRICE_FROM} por mês: agenda, prontuário e curvas de crescimento da OMS para pediatras. Teste grátis por 7 dias, sem cartão.`,
       path: "/planos",
     }),
   component: PlansPage,
@@ -73,11 +73,7 @@ const TIERS: {
 ];
 
 // Valores de referência (usados até o banco responder; o checkout só abre com o link do banco).
-const FALLBACK: Record<Tier, Record<Interval, number>> = {
-  essencial: { month: 79, year: 790 },
-  plus: { month: 149, year: 1490 },
-  pro: { month: 279, year: 2790 },
-};
+const FALLBACK: Record<Tier, Record<Interval, number>> = PRICES;
 
 const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });

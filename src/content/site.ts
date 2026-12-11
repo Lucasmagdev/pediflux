@@ -7,8 +7,6 @@ export const SITE = {
     "PediFlux é um sistema online de gestão para consultórios e clínicas pediátricas: agenda com link de agendamento, prontuário com modelos de puericultura, curvas de crescimento da OMS automáticas, sinais vitais, exames e portal da família.",
   /** Data em que o blog foi publicado (todos os 50 artigos). */
   published: "2026-12-09",
-  /** Preço de entrada. Atualizar aqui se mudar na tabela billing_plans. */
-  priceFrom: "R$ 79",
   trialDays: 7,
   logo: "/brand/pediflux-logo.png",
   locale: "pt_BR",
@@ -17,28 +15,36 @@ export const SITE = {
 export const absUrl = (path: string) => `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
- * Planos publicados (mesmos valores de billing_plans). Só inclui o que o app já entrega:
- * "relatórios" e "modelos próprios", que aparecem na página /planos, ainda não existem no app.
+ * Preços dos planos: FONTE ÚNICA no código. Precisam bater com a tabela billing_plans e com os
+ * planos do Mercado Pago (o checkout cobra o que está lá). O anual é 10× o mensal (2 meses de desconto).
+ * Ao mudar, atualize também o banco (nova migration) e os planos no Mercado Pago.
  */
+export const PRICES = {
+  essencial: { month: 47, year: 470 },
+  plus: { month: 97, year: 970 },
+  pro: { month: 197, year: 1970 },
+} as const;
+
+/** Planos publicados. Só inclui o que o app já entrega. */
 export const PLANS = [
   {
     name: "Essencial",
-    monthly: 79,
-    yearly: 790,
+    monthly: PRICES.essencial.month,
+    yearly: PRICES.essencial.year,
     storage: "5 GB",
     text: "Agenda, link de agendamento, prontuário com modelos de puericultura, curvas de crescimento da OMS, sinais vitais e exames.",
   },
   {
     name: "Plus",
-    monthly: 149,
-    yearly: 1490,
+    monthly: PRICES.plus.month,
+    yearly: PRICES.plus.year,
     storage: "20 GB",
     text: "Tudo do Essencial, mais o portal da família (consultas, curva de crescimento e exames compartilhados com os pais).",
   },
   {
     name: "Pro",
-    monthly: 279,
-    yearly: 2790,
+    monthly: PRICES.pro.month,
+    yearly: PRICES.pro.year,
     storage: "100 GB",
     text: "Tudo do Plus, com 100 GB de armazenamento para exames e documentos.",
   },
@@ -46,6 +52,9 @@ export const PLANS = [
 
 export const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
+
+/** Preço de entrada, por extenso ("R$ 47"). */
+export const PRICE_FROM = brl(PRICES.essencial.month);
 
 /** Resumo factual do produto, reutilizado na página Sobre e no llms.txt. */
 export const PRODUCT_FACTS: string[] = [
@@ -57,6 +66,6 @@ export const PRODUCT_FACTS: string[] = [
   "Exames e documentos em PDF ou imagem (até 20 MB por arquivo) guardados em armazenamento privado.",
   "Portal da família, sem senha, por link exclusivo: a família vê consultas, curva de crescimento e exames compartilhados (planos Plus e Pro).",
   "Mensagens prontas de WhatsApp (lembrete de consulta, convite para retorno, aviso de resultado) com o nome da família e da criança.",
-  `Teste grátis de ${SITE.trialDays} dias com todos os recursos, sem cartão. Planos a partir de ${SITE.priceFrom} por mês (Essencial, Plus e Pro).`,
+  `Teste grátis de ${SITE.trialDays} dias com todos os recursos, sem cartão. Planos a partir de ${PRICE_FROM} por mês (Essencial, Plus e Pro).`,
   "Se a assinatura vence, a conta fica em modo somente leitura: nenhum dado é apagado.",
 ];

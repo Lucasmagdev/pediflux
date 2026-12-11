@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CATEGORIES, POSTS, getPost, relatedPosts, wordCount } from "@/content/blog";
 import { PARTNERS } from "@/content/partners";
+import { PRICES } from "@/content/site";
 
 const linksIn = (text: string) => [...text.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]!);
 
@@ -93,6 +94,15 @@ describe("blog PediFlux", () => {
     for (const p of POSTS) {
       if (sensivel.test(p.cta)) expect(p.cta, p.slug).toMatch(negacao);
     }
+  });
+});
+
+describe("preços", () => {
+  it("mensal 47 / 97 / 197 e anual = 10× o mensal (2 meses de desconto)", () => {
+    expect(PRICES.essencial.month).toBe(47);
+    expect(PRICES.plus.month).toBe(97);
+    expect(PRICES.pro.month).toBe(197);
+    for (const p of Object.values(PRICES)) expect(p.year).toBe(p.month * 10);
   });
 });
 
