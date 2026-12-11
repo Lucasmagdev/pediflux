@@ -4,9 +4,15 @@ import { useRouterState } from "@tanstack/react-router";
 // Meta Pixel (anúncios). O ID é público, não é segredo.
 const PIXEL_ID = "1171134385780995";
 
-// Só páginas públicas de marketing. O app (prontuário, pacientes, portal da família,
-// agendamento) guarda dado de saúde: nada dele pode ir para a Meta (LGPD).
-const PUBLIC_PATH = /^\/(?:$|planos\/?$|sobre\/?$|parceiros\/?$|blog(?:\/|$))/;
+// Só páginas públicas de marketing e o retorno do checkout (/obrigado). O app (prontuário,
+// pacientes, portal da família, agendamento) guarda dado de saúde: nada dele vai para a Meta (LGPD).
+const PUBLIC_PATH = /^\/(?:$|planos\/?$|sobre\/?$|parceiros\/?$|obrigado\/?$|blog(?:\/|$))/;
+
+// Plano escolhido no "Assinar", lido de volta em /obrigado (back_url do Mercado Pago).
+const CHECKOUT_KEY = "pediflux:checkout";
+const CHECKOUT_MAX_AGE = 24 * 60 * 60 * 1000;
+
+type CheckoutPlan = { name: string; interval: "month" | "year"; value: number };
 
 // Links de login/convite carregam token na URL; o pixel mandaria a URL inteira.
 const URL_WITH_TOKEN = /access_token|refresh_token|[?&#](?:code|token|token_hash)=/;
@@ -58,6 +64,36 @@ export function trackPixel(event: string, params?: Record<string, unknown>) {
   window.fbq?.("track", event, params);
 }
 
+const planParams = (p: CheckoutPlan) => ({
+  value: p.value,
+  currency: "BRL",
+  content_name: p.name,
+  content_category: p.interval === "year" ? "anual" : "mensal",
+});
+
+/** Clique em "Assinar": InitiateCheckout e guarda o plano para o Purchase em /obrigado. */
+export function trackCheckout(plan: CheckoutPlan) {
+  trackPixel("InitiateCheckout", planParams(plan));
+  try {
+    localStorage.setItem(CHECKOUT_KEY, JSON.stringify({ ...plan, at: Date.now() }));
+  } catch {
+    // navegador sem storage: segue sem o Purchase
+  }
+}
+
+/** Volta do Mercado Pago: Purchase uma vez só, com o plano do clique. */
+function trackPurchase() {
+  let plan: (CheckoutPlan & { at: number }) | null = null;
+  try {
+    plan = JSON.parse(localStorage.getItem(CHECKOUT_KEY) ?? "null");
+    localStorage.removeItem(CHECKOUT_KEY);
+  } catch {
+    return;
+  }
+  if (!plan || Date.now() - plan.at > CHECKOUT_MAX_AGE) return;
+  trackPixel("Purchase", planParams(plan));
+}
+
 export function MetaPixel() {
   const href = useRouterState({ select: (s) => s.location.href });
 
@@ -66,6 +102,7 @@ export function MetaPixel() {
     if (URL_WITH_TOKEN.test(window.location.href)) return;
     loadPixel();
     trackPixel("PageView");
+    if (/^\/obrigado\/?$/.test(window.location.pathname)) trackPurchase();
   }, [href]);
 
   return null;
