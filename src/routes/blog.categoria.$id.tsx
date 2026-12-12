@@ -101,7 +101,7 @@ function CategoryPage() {
         <div className="mt-12">
           <TrialBanner
             title="Gestão pediátrica em um só lugar"
-            text="Agenda, prontuário e curvas de crescimento da OMS para o seu consultório. Teste grátis, sem cartão."
+            text="Agenda, prontuário e curvas de crescimento da OMS para o seu consultório. Conheça os planos."
           />
         </div>
       </div>

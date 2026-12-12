@@ -15,7 +15,7 @@ import { PUBLIC_CACHE } from "@/lib/cache";
 
 const TITLE = "PediFlux: sistema de gestão para pediatras";
 const DESCRIPTION =
-  "O que é o PediFlux, para quem é, o que faz e o que não faz: agenda, prontuário pediátrico, curvas de crescimento da OMS, portal da família, planos e teste grátis.";
+  "O que é o PediFlux, para quem é, o que faz e o que não faz: agenda, prontuário pediátrico, curvas de crescimento da OMS, portal da família e planos.";
 
 const NOT_DONE = [
   "Faturamento de convênios (padrão TISS).",
@@ -40,7 +40,7 @@ const FAQ = [
   },
   {
     q: "Quanto custa o PediFlux?",
-    a: `Os planos mensais são Essencial (${brl(PLANS[0].monthly)}), Plus (${brl(PLANS[1].monthly)}) e Pro (${brl(PLANS[2].monthly)}). O pagamento anual sai por 10 vezes o valor mensal, com dois meses grátis. Há ${SITE.trialDays} dias de teste grátis com todos os recursos, sem cartão.`,
+    a: `Os planos mensais são Essencial (${brl(PLANS[0].monthly)}), Plus (${brl(PLANS[1].monthly)}) e Pro (${brl(PLANS[2].monthly)}). O pagamento anual sai por 10 vezes o valor mensal, com dois meses grátis.`,
   },
   {
     q: "O que acontece se eu parar de pagar?",
@@ -109,8 +109,7 @@ function AboutPage() {
 
         <h2 className="mt-14 text-2xl font-extrabold text-navy">Planos</h2>
         <p className="mt-3 text-[17px] leading-8 text-foreground/90">
-          Teste grátis por {SITE.trialDays} dias, com todos os recursos e sem cartão. O plano anual
-          custa 10 vezes o mensal.
+          Assinatura mensal ou anual. O plano anual custa 10 vezes o mensal.
         </p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {PLANS.map((p) => (
@@ -148,7 +147,7 @@ function AboutPage() {
         <div className="mt-14">
           <TrialBanner
             title="Veja se encaixa no seu consultório"
-            text="Teste por 7 dias com consultas reais, sem cartão. Se fizer sentido, escolha o plano. Se não, nada fica pendente."
+            text="Escolha o plano que cabe no seu consultório, mensal ou anual. Se a assinatura vencer, nenhum dado é apagado."
           />
         </div>
         <p className="mt-6 text-sm text-muted-foreground">

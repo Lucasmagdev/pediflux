@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "PediFlux é o sistema de gestão para consultórios pediátricos: agenda, prontuário e curvas de crescimento da OMS. Entre ou teste 7 dias grátis.",
+          "PediFlux é o sistema de gestão para consultórios pediátricos: agenda, prontuário e curvas de crescimento da OMS. Entre ou crie sua conta.",
       },
     ],
     links: [{ rel: "canonical", href: "https://pediflux.com/" }],
@@ -124,7 +124,7 @@ function LoginPage() {
 
   const titles: Record<Mode, [string, string, string]> = {
     login: ["Bem-vinda de volta", "Entre para ver a agenda de hoje.", "Entrar"],
-    signup: ["Crie sua conta", "Teste 7 dias com todos os recursos liberados.", "Criar conta"],
+    signup: ["Crie sua conta", "Cadastre-se e escolha o plano do seu consultório.", "Criar conta"],
     forgot: ["Esqueceu a senha?", "Enviamos um link para você criar uma nova.", "Enviar link"],
   };
   const [title, subtitle, cta] = titles[mode];
@@ -137,7 +137,7 @@ function LoginPage() {
         <div className="pointer-events-none absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-teal/30 blur-3xl" />
         <div className="relative mt-auto max-w-lg">
           <h1 className="text-4xl font-extrabold leading-tight !text-white">
-            Gestão Inteligente para sua Clínica Pediátrica
+            Gestão para sua Clínica Pediátrica
           </h1>
           <p className="mt-4 text-lg text-white/80">
             Menos papel, mais tempo com as crianças. Tudo o que o pediatra precisa, sem complicação.
@@ -243,7 +243,7 @@ function LoginPage() {
                       onClick={() => setMode("signup")}
                       className="font-semibold text-teal hover:underline"
                     >
-                      Teste grátis por 7 dias
+                      Criar conta
                     </button>
                   </>
                 ) : (

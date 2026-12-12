@@ -123,7 +123,7 @@ function Onboarding() {
             {loading ? "Criando…" : "Começar a usar"}
           </Button>
           <p className="text-center text-xs text-muted-foreground">
-            Você ganha 7 dias com todos os recursos.{" "}
+            Depois, escolha o plano em Configurações.{" "}
             <button
               type="button"
               className="font-semibold hover:underline"

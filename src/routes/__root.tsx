@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PediFlux — Gestão Inteligente para sua Clínica Pediátrica" },
+      { title: "PediFlux — Gestão para sua Clínica Pediátrica" },
       {
         name: "description",
         content: "Agenda, prontuário e curvas de crescimento para pediatras.",
       },
       { property: "og:title", content: "PediFlux" },
-      { property: "og:description", content: "Gestão Inteligente para sua Clínica Pediátrica" },
+      { property: "og:description", content: "Gestão para sua Clínica Pediátrica" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "theme-color", content: "#0B2E5E" },

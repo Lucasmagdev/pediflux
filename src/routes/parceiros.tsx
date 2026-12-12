@@ -180,7 +180,7 @@ function PartnersPage() {
         <div className="mt-16">
           <TrialBanner
             title="E o seu consultório, já está organizado?"
-            text="Com o PediFlux você cuida da agenda, do prontuário e do crescimento das crianças em um só lugar. Teste grátis, sem cartão."
+            text="Com o PediFlux você cuida da agenda, do prontuário e do crescimento das crianças em um só lugar. Conheça os planos."
           />
         </div>
       </div>

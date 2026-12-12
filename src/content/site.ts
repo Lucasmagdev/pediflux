@@ -2,12 +2,11 @@
 export const SITE = {
   url: "https://pediflux.com",
   name: "PediFlux",
-  tagline: "Gestão inteligente para sua clínica pediátrica",
+  tagline: "Gestão para sua clínica pediátrica",
   description:
     "PediFlux é um sistema online de gestão para consultórios e clínicas pediátricas: agenda com link de agendamento, prontuário com modelos de puericultura, curvas de crescimento da OMS automáticas, sinais vitais, exames e portal da família.",
   /** Data em que o blog foi publicado (todos os 50 artigos). */
   published: "2026-12-09",
-  trialDays: 7,
   logo: "/brand/pediflux-logo.png",
   locale: "pt_BR",
 } as const;
@@ -66,6 +65,6 @@ export const PRODUCT_FACTS: string[] = [
   "Exames e documentos em PDF ou imagem (até 20 MB por arquivo) guardados em armazenamento privado.",
   "Portal da família, sem senha, por link exclusivo: a família vê consultas, curva de crescimento e exames compartilhados (planos Plus e Pro).",
   "Mensagens prontas de WhatsApp (lembrete de consulta, convite para retorno, aviso de resultado) com o nome da família e da criança.",
-  `Teste grátis de ${SITE.trialDays} dias com todos os recursos, sem cartão. Planos a partir de ${PRICE_FROM} por mês (Essencial, Plus e Pro).`,
+  `Planos a partir de ${PRICE_FROM} por mês (Essencial, Plus e Pro), com assinatura mensal ou anual.`,
   "Se a assinatura vence, a conta fica em modo somente leitura: nenhum dado é apagado.",
 ];

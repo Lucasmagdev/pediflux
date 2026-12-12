@@ -74,7 +74,7 @@ export function buildLlmsTxt(): string {
     "## Páginas principais",
     "",
     `- [Sobre o PediFlux](${absUrl("/sobre")}): o que é, para quem é, recursos, limites e perguntas frequentes.`,
-    `- [Planos e preços](${absUrl("/planos")}): planos Essencial, Plus e Pro, com teste grátis de ${SITE.trialDays} dias.`,
+    `- [Planos e preços](${absUrl("/planos")}): planos Essencial, Plus e Pro, com assinatura mensal ou anual.`,
     `- [Blog](${absUrl("/blog")}): 50 guias práticos de gestão para consultórios pediátricos.`,
     `- [Parceiros](${absUrl("/parceiros")}): projetos que o PediFlux recomenda.`,
     "",

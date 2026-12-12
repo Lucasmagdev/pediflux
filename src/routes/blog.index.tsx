@@ -97,7 +97,7 @@ function BlogIndex() {
         <div className="mt-6">
           <TrialBanner
             title="Coloque em prática no seu consultório"
-            text="O PediFlux reúne agenda, prontuário com modelos de puericultura e curvas de crescimento da OMS. Teste com consultas reais, sem cartão."
+            text="O PediFlux reúne agenda, prontuário com modelos de puericultura e curvas de crescimento da OMS. Conheça os planos."
           />
         </div>
       </div>

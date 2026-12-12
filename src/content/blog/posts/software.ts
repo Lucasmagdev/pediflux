@@ -51,7 +51,7 @@ export const software: Post[] = [
         a: "Em sistemas simples, a adaptação costuma levar poucos dias. Ter um plano de implantação ajuda: veja [como implantar em 7 dias](/blog/como-implantar-sistema-no-consultorio-em-7-dias).",
       },
     ],
-    cta: "O PediFlux oferece 7 dias de teste grátis com todos os recursos, sem cartão, justamente para você testar com consultas reais.",
+    cta: "Conheça os planos do PediFlux e veja qual cabe na rotina do seu consultório.",
     related: [
       "sistema-especifico-para-pediatria-ou-generico",
       "perguntas-para-fazer-antes-de-contratar-software-medico",
@@ -130,21 +130,21 @@ export const software: Post[] = [
         "Um plano barato que não tem as curvas de crescimento pode sair mais caro se você precisar de uma ferramenta paralela. Um plano caro com 80% de recursos inúteis também não compensa.",
       ]),
       s("Um exemplo transparente", [
-        `O PediFlux tem três planos mensais a partir de ${PRICE_FROM} (Essencial, Plus e Pro), com 2 meses de desconto no pagamento anual, e 7 dias de teste grátis. O portal da família entra a partir do plano Plus. Os valores atuais estão na página de planos.`,
+        `O PediFlux tem três planos mensais a partir de ${PRICE_FROM} (Essencial, Plus e Pro), com 2 meses de desconto no pagamento anual. O portal da família entra a partir do plano Plus. Os valores atuais estão na página de planos.`,
         "Para a escolha em si, veja [como escolher um sistema para pediatra](/blog/como-escolher-sistema-para-pediatra).",
       ]),
     ],
     faq: [
       {
         q: "Vale pagar o plano anual?",
-        a: "Em geral o desconto é bom, mas só vale se você já testou e tem certeza de que o sistema atende. Teste primeiro no mensal ou no período grátis.",
+        a: "Em geral o desconto é bom, mas só vale se você já testou e tem certeza de que o sistema atende. Comece pelo mensal se ainda tiver dúvida.",
       },
       {
         q: "O que acontece se eu parar de pagar?",
         a: "Pergunte antes de contratar. Em alguns serviços você perde o acesso; em outros, a conta passa a funcionar só para leitura. O ideal é poder exportar seus dados.",
       },
     ],
-    cta: `Veja os planos do PediFlux na página de planos: a partir de ${PRICE_FROM} por mês, com 7 dias grátis para testar.`,
+    cta: `Veja os planos do PediFlux na página de planos: a partir de ${PRICE_FROM} por mês.`,
     related: [
       "como-escolher-sistema-para-pediatra",
       "perguntas-para-fazer-antes-de-contratar-software-medico",
@@ -198,7 +198,7 @@ export const software: Post[] = [
         a: "Não precisa. Cadastre os ativos e vá incluindo os demais conforme voltam.",
       },
     ],
-    cta: "O PediFlux tem 7 dias de teste grátis e configuração rápida: você pode seguir este plano usando o próprio período de teste.",
+    cta: "O PediFlux tem configuração rápida: dá para seguir este plano já na primeira semana de assinatura.",
     related: [
       "prontuario-papel-para-digital-migracao",
       "perguntas-para-fazer-antes-de-contratar-software-medico",
@@ -255,7 +255,7 @@ export const software: Post[] = [
         a: "Insista por escrito. Se continuar sem resposta, considere isso um motivo para avaliar outras opções.",
       },
     ],
-    cta: "Pode fazer essas perguntas ao PediFlux também: o teste de 7 dias é o momento ideal para tirar todas as dúvidas.",
+    cta: "Pode fazer essas perguntas ao PediFlux também, antes de escolher o plano.",
     related: ["como-escolher-sistema-para-pediatra", "quanto-custa-sistema-para-consultorio"],
   },
 ];

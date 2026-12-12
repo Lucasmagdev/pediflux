@@ -33,7 +33,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               </a>
             ))}
             <Button variant="brand" size="sm" asChild className="ml-1">
-              <a href="/?modo=cadastro">Teste grátis</a>
+              <a href="/planos">Assinar</a>
             </Button>
           </nav>
         </div>
@@ -52,8 +52,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               do pediatra.
             </p>
             <Button variant="brand" asChild className="mt-5">
-              <a href="/?modo=cadastro">
-                Testar {SITE.trialDays} dias grátis <ArrowRight />
+              <a href="/planos">
+                Conhecer os planos <ArrowRight />
               </a>
             </Button>
           </div>
@@ -115,7 +115,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   );
 }
 
-/** Faixa de chamada para teste grátis, usada no fim de artigos e páginas. */
+/** Faixa de chamada para os planos, usada no fim de artigos e páginas. */
 export function TrialBanner({ title, text }: { title: string; text: string }) {
   return (
     <section className="relative overflow-hidden rounded-[1.75rem] bg-gradient-hero p-7 text-white shadow-lift sm:p-9">
@@ -126,12 +126,9 @@ export function TrialBanner({ title, text }: { title: string; text: string }) {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{text}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button variant="secondary" asChild>
-            <a href="/?modo=cadastro">
-              Testar {SITE.trialDays} dias grátis <ArrowRight />
+            <a href="/planos">
+              Conhecer os planos <ArrowRight />
             </a>
-          </Button>
-          <Button variant="ghost" asChild className="text-white hover:bg-white/10 hover:text-white">
-            <a href="/planos">Ver planos</a>
           </Button>
         </div>
       </div>
