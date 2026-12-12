@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
+import { PediFluxSales } from "@/components/public/PediFluxSales";
 import { Logo } from "@/components/pediflux/Logo";
 import { trackCheckout } from "@/components/MetaPixel";
 import { pageHead } from "@/components/public/seo";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/planos")({
   head: () =>
     pageHead({
       title: "Planos e preços do PediFlux",
-      description: `Planos do PediFlux a partir de ${PRICE_FROM} por mês: agenda, prontuário e curvas de crescimento da OMS para pediatras. Teste grátis por 7 dias, sem cartão.`,
+      description: `Conheça o PediFlux em uma demonstração: agenda, prontuário e curvas de crescimento da OMS para pediatras. Compare os planos a partir de ${PRICE_FROM} por mês.`,
       path: "/planos",
     }),
   component: PlansPage,
@@ -104,101 +105,136 @@ function PlansPage() {
         </a>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-extrabold sm:text-5xl">Um plano para cada consultório</h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Teste 7 dias com tudo liberado. Cancele quando quiser, seus dados continuam seus.
-          </p>
-          <div className="mt-8 inline-flex rounded-full bg-card p-1 shadow-soft">
-            {(["month", "year"] as const).map((i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setInterval(i)}
-                className={cn(
-                  "rounded-full px-5 py-2 text-sm font-semibold transition",
-                  interval === i ? "bg-teal text-white" : "text-muted-foreground",
-                )}
-              >
-                {i === "month" ? "Mensal" : "Anual"}
-                {i === "year" && (
-                  <span
-                    className={cn(
-                      "ml-2 rounded-full px-2 py-0.5 text-[11px] font-bold",
-                      interval === "year" ? "bg-white text-teal" : "bg-orange/15 text-orange",
-                    )}
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-5 sm:px-6">
+        <PediFluxSales />
+
+        <section id="comparar-planos" aria-labelledby="planos-titulo" className="scroll-mt-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">
+              Escolha como organizar sua rotina
+            </p>
+            <h2 id="planos-titulo" className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">
+              Um plano para cada consultório
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Compare os recursos e escolha o ideal para o seu consultório.
+            </p>
+            <div className="mt-8 inline-flex rounded-full bg-card p-1 shadow-soft">
+              {(["month", "year"] as const).map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setInterval(i)}
+                  className={cn(
+                    "rounded-full px-5 py-2 text-sm font-semibold transition",
+                    interval === i ? "bg-teal text-white" : "text-muted-foreground",
+                  )}
+                >
+                  {i === "month" ? "Mensal" : "Anual"}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {TIERS.map((t) => {
+              const row = get(t.tier);
+              const price = PRICE[t.tier][interval];
+              const monthly = interval === "year" ? price / 12 : price;
+              return (
+                <section
+                  key={t.tier}
+                  className={cn(
+                    "relative flex flex-col rounded-[1.75rem] bg-card p-7 shadow-soft",
+                    t.highlight && "ring-2 ring-teal shadow-lift lg:-my-3",
+                  )}
+                >
+                  {t.highlight && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-brand px-4 py-1 text-xs font-bold text-white">
+                      Mais escolhido
+                    </span>
+                  )}
+                  <h2 className="text-xl font-extrabold">{t.name}</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{t.tagline}</p>
+                  <p className="mt-6 text-5xl font-extrabold tracking-tight text-navy">
+                    {brl(Math.round(monthly))}
+                    <span className="ml-1 text-base font-semibold text-muted-foreground">/mês</span>
+                  </p>
+                  <p className="mt-1 h-5 text-xs text-muted-foreground">
+                    {interval === "year" ? `${brl(price)} cobrados uma vez por ano` : ""}
+                  </p>
+                  <ul className="mt-6 grid flex-1 grid-cols-1 gap-3 text-sm">
+                    {t.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-navy">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    size="lg"
+                    variant={t.highlight ? "brand" : "outline"}
+                    className="mt-8 w-full"
+                    disabled={!row?.checkout_url}
+                    asChild={!!row?.checkout_url}
                   >
-                    2 meses grátis
-                  </span>
-                )}
-              </button>
+                    {row?.checkout_url ? (
+                      <a
+                        href={row.checkout_url}
+                        rel="noreferrer"
+                        onClick={() => trackCheckout({ name: t.name, interval, value: price })}
+                      >
+                        Assinar {t.name}
+                      </a>
+                    ) : (
+                      <span>Em breve</span>
+                    )}
+                  </Button>
+                </section>
+              );
+            })}
+          </div>
+
+          <p className="mt-10 flex items-start justify-center gap-2 text-center text-sm text-muted-foreground">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" /> Pagamento seguro pelo
+            Mercado Pago. Cancele a qualquer momento.
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
+            Um plano marcado como “Em breve” ainda não está disponível para contratação nesta
+            página.
+          </p>
+        </section>
+
+        <section aria-labelledby="duvidas-titulo" className="mx-auto mt-16 max-w-3xl">
+          <h2 id="duvidas-titulo" className="text-center text-2xl font-extrabold text-navy">
+            O que faz sentido para sua rotina?
+          </h2>
+          <div className="mt-6 divide-y divide-teal/10 rounded-2xl border border-teal/10 bg-card px-5 sm:px-7">
+            {[
+              {
+                question: "Quero organizar agenda e prontuário. Por onde começo?",
+                answer:
+                  "O Essencial reúne agenda, link de agendamento, prontuário com modelos de puericultura, curvas de crescimento, sinais vitais e exames. Compare acima o armazenamento e os recursos de cada plano.",
+              },
+              {
+                question: "Quero que a família acompanhe as informações.",
+                answer:
+                  "O Portal da Família está disponível nos planos Plus e Pro, com consultas, curva de crescimento e exames.",
+              },
+              {
+                question: "Posso usar modelos próprios de prontuário?",
+                answer:
+                  "O plano Pro inclui modelos de prontuário próprios, além dos recursos do Plus. Os recursos e valores estão detalhados na comparação acima.",
+              },
+            ].map(({ question, answer }) => (
+              <details key={question} className="group py-5">
+                <summary className="cursor-pointer text-sm font-bold leading-relaxed text-navy sm:text-base">
+                  {question}
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
             ))}
           </div>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {TIERS.map((t) => {
-            const row = get(t.tier);
-            const price = PRICE[t.tier][interval];
-            const monthly = interval === "year" ? price / 12 : price;
-            return (
-              <section
-                key={t.tier}
-                className={cn(
-                  "relative flex flex-col rounded-[1.75rem] bg-card p-7 shadow-soft",
-                  t.highlight && "ring-2 ring-teal shadow-lift lg:-my-3",
-                )}
-              >
-                {t.highlight && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-brand px-4 py-1 text-xs font-bold text-white">
-                    Mais escolhido
-                  </span>
-                )}
-                <h2 className="text-xl font-extrabold">{t.name}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{t.tagline}</p>
-                <p className="mt-6 text-5xl font-extrabold tracking-tight text-navy">
-                  {brl(Math.round(monthly))}
-                  <span className="ml-1 text-base font-semibold text-muted-foreground">/mês</span>
-                </p>
-                <p className="mt-1 h-5 text-xs text-muted-foreground">
-                  {interval === "year" ? `${brl(price)} cobrados uma vez por ano` : ""}
-                </p>
-                <ul className="mt-6 grid flex-1 grid-cols-1 gap-3 text-sm">
-                  {t.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-navy">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  size="lg"
-                  variant={t.highlight ? "brand" : "outline"}
-                  className="mt-8 w-full"
-                  disabled={!row?.checkout_url}
-                  asChild={!!row?.checkout_url}
-                >
-                  {row?.checkout_url ? (
-                    <a
-                      href={row.checkout_url}
-                      rel="noreferrer"
-                      onClick={() => trackCheckout({ name: t.name, interval, value: price })}
-                    >
-                      Assinar {t.name}
-                    </a>
-                  ) : (
-                    <span>Em breve</span>
-                  )}
-                </Button>
-              </section>
-            );
-          })}
-        </div>
-
-        <p className="mt-10 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <ShieldCheck className="h-4 w-4 text-success" /> Pagamento seguro pelo Mercado Pago.
-          Cancele a qualquer momento.
-        </p>
+        </section>
       </main>
     </div>
   );
