@@ -229,25 +229,30 @@ function planInfo(sub: any, prices: any[]): PlanInfo {
   const status =
     sub.status === "trial"
       ? trialOk
-        ? "Teste grátis"
-        : "Teste encerrado"
+        ? "Período inicial"
+        : "Aguardando assinatura"
       : sub.status === "active"
         ? "Ativa"
         : sub.status === "past_due"
           ? "Pagamento pendente"
           : "Cancelada";
+  // Conta sem compra: a assinatura nasce com o período inicial já encerrado (sem teste grátis).
+  const unpaid = sub.status === "trial" && !trialOk;
   const monthly = prices.find((p) => p.tier === tier && p.billing_interval === "month");
   return {
-    tier,
-    name: PLAN_NAMES[tier] ?? "Plano",
+    tier: unpaid ? null : tier,
+    name: unpaid ? "Sem plano" : (PLAN_NAMES[tier] ?? "Plano"),
     status,
     writable,
-    renewal: dateOnly(sub.status === "trial" ? sub.trial_ends_at : sub.current_period_end),
-    renewalLabel:
-      sub.status === "trial" ? (trialOk ? "Teste até" : "Teste terminou em") : "Próxima cobrança",
+    renewal: unpaid
+      ? undefined
+      : dateOnly(sub.status === "trial" ? sub.trial_ends_at : sub.current_period_end),
+    renewalLabel: sub.status === "trial" ? (trialOk ? "Liberado até" : "") : "Próxima cobrança",
     price:
       sub.status === "trial"
-        ? "Todos os recursos liberados"
+        ? trialOk
+          ? "Todos os recursos liberados"
+          : "Assine um plano para usar todos os recursos"
         : monthly
           ? `${brl(Number(monthly.amount))}/mês`
           : "",

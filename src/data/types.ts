@@ -127,7 +127,7 @@ export type PlanTier = "essencial" | "plus" | "pro";
 export interface PlanInfo {
   tier: PlanTier | null;
   name: string;
-  /** Rótulo amigável: Teste grátis, Ativa, Pagamento pendente, Cancelada, Teste encerrado. */
+  /** Rótulo amigável: Período inicial, Ativa, Pagamento pendente, Cancelada, Aguardando assinatura. */
   status: string;
   /** Pode gravar dados (teste válido, ativa ou pagamento pendente). */
   writable: boolean;

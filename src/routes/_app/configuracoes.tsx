@@ -344,17 +344,18 @@ function SettingsPage() {
                     {settings.plan.status === "Ativa" ? "Mudar de plano" : "Assinar agora"}
                   </a>
                 </Button>
-                {settings.plan.status !== "Teste grátis" && (
-                  <Button variant="ghost" asChild>
-                    <a
-                      href="https://www.mercadopago.com.br/subscriptions"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Gerenciar no Mercado Pago
-                    </a>
-                  </Button>
-                )}
+                {settings.plan.status !== "Período inicial" &&
+                  settings.plan.status !== "Aguardando assinatura" && (
+                    <Button variant="ghost" asChild>
+                      <a
+                        href="https://www.mercadopago.com.br/subscriptions"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Gerenciar no Mercado Pago
+                      </a>
+                    </Button>
+                  )}
               </div>
             </div>
             <ul className="grid gap-2 border-t border-border bg-muted/40 p-5 text-sm sm:grid-cols-2">

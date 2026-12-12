@@ -62,7 +62,7 @@ a clínica continua **lendo** tudo, só não grava; nada é apagado.
 | Modelos de prontuário próprios     | —         | —     | ✔      |
 | Armazenamento                      | 5 GB      | 20 GB | 100 GB |
 
-Teste grátis: 7 dias no plano Pro, criado automaticamente no cadastro.
+Sem teste grátis (desde 12/12/2026): o cadastro cria a assinatura já encerrada, em somente leitura, até a compra. Clínicas antigas em teste mantêm o prazo.
 
 ## RPCs
 
