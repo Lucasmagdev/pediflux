@@ -224,7 +224,7 @@ function planInfo(sub: any, prices: any[]): PlanInfo {
   if (!sub) return { ...EMPTY_PLAN, status: "Sem assinatura", name: "Sem plano" };
   const tier = sub.plan as PlanTier;
   const trialOk =
-    sub.status === "trial" && (!sub.trial_ends_at || sub.trial_ends_at >= new Date().toISOString());
+    sub.status === "trial" && (!sub.trial_ends_at || Date.parse(sub.trial_ends_at) > Date.now());
   const writable = trialOk || sub.status === "active" || sub.status === "past_due";
   const status =
     sub.status === "trial"

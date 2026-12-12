@@ -51,7 +51,7 @@ begin
     );
   else
     insert into public.subscriptions (clinic_id, plan, status, trial_ends_at, provider)
-    values (v_clinic, 'pro', 'trial', now(), 'manual');
+    values (v_clinic, 'pro', 'trial', now() - interval '1 second', 'manual');
   end if;
 
   return v_clinic;

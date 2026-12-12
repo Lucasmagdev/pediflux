@@ -358,34 +358,36 @@ function SettingsPage() {
                   )}
               </div>
             </div>
-            <ul className="grid gap-2 border-t border-border bg-muted/40 p-5 text-sm sm:grid-cols-2">
-              {(settings.plan.tier === "essencial"
-                ? [
-                    "Agenda e link de agendamento",
-                    "Prontuário com modelos de puericultura",
-                    "Curvas de crescimento automáticas",
-                    "Sinais vitais e exames",
-                    "5 GB de armazenamento",
-                  ]
-                : settings.plan.tier === "plus"
+            {settings.plan.tier !== null && (
+              <ul className="grid gap-2 border-t border-border bg-muted/40 p-5 text-sm sm:grid-cols-2">
+                {(settings.plan.tier === "essencial"
                   ? [
-                      "Tudo do Essencial",
-                      "Portal da família",
-                      "Relatórios básicos",
-                      "20 GB de armazenamento",
+                      "Agenda e link de agendamento",
+                      "Prontuário com modelos de puericultura",
+                      "Curvas de crescimento automáticas",
+                      "Sinais vitais e exames",
+                      "5 GB de armazenamento",
                     ]
-                  : [
-                      "Tudo do Plus",
-                      "Portal da família",
-                      "Modelos de prontuário próprios",
-                      "100 GB de armazenamento",
-                    ]
-              ).map((i) => (
-                <li key={i} className="flex items-center gap-2 text-navy">
-                  <Check className="h-4 w-4 text-success" /> {i}
-                </li>
-              ))}
-            </ul>
+                  : settings.plan.tier === "plus"
+                    ? [
+                        "Tudo do Essencial",
+                        "Portal da família",
+                        "Relatórios básicos",
+                        "20 GB de armazenamento",
+                      ]
+                    : [
+                        "Tudo do Plus",
+                        "Portal da família",
+                        "Modelos de prontuário próprios",
+                        "100 GB de armazenamento",
+                      ]
+                ).map((i) => (
+                  <li key={i} className="flex items-center gap-2 text-navy">
+                    <Check className="h-4 w-4 text-success" /> {i}
+                  </li>
+                ))}
+              </ul>
+            )}
           </Card>
         </div>
       </div>
