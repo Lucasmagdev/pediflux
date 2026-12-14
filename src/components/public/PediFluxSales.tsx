@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowUpRight, Check, Play } from "lucide-react";
-import { useRef } from "react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import "./pediflux-sales.css";
 
 const media = "/media/pediflux-hibrido-v2";
@@ -34,13 +33,6 @@ const demos = [
 ];
 
 export function PediFluxSales() {
-  const video = useRef<HTMLVideoElement>(null);
-  const watch = () => {
-    video.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    void video.current?.play().catch(() => {
-      video.current?.focus();
-    });
-  };
   return (
     <div className="pf-sales">
       <section className="pf-hero" aria-labelledby="pf-title">
@@ -60,14 +52,6 @@ export function PediFluxSales() {
               O dia da clínica, o histórico do paciente e a evolução da criança em um só sistema.
               Veja como isso funciona na prática.
             </p>
-            <div className="pf-actions">
-              <a href="#comparar-planos" className="pf-primary">
-                Conheça os planos <ArrowUpRight size={19} />
-              </a>
-              <button type="button" onClick={watch} className="pf-watch">
-                <Play size={15} fill="currentColor" /> Ver demonstração
-              </button>
-            </div>
           </div>
         </div>
         <div className="pf-film-shell">
@@ -77,7 +61,6 @@ export function PediFluxSales() {
             </span>
           </div>
           <video
-            ref={video}
             controls
             playsInline
             preload="metadata"
@@ -97,6 +80,11 @@ export function PediFluxSales() {
             Seu navegador não reproduz vídeos.{" "}
             <a href={`${media}/web.mp4?v=6f2240b9cc`}>Abra a demonstração do PediFlux.</a>
           </video>
+          <div className="pf-film-cta">
+            <a href="#comparar-planos" className="pf-sign">
+              Ver planos e assinar <ArrowUpRight size={19} />
+            </a>
+          </div>
           <div className="pf-film-footer">
             <a href="#produto">
               Explore as telas <ArrowDown size={15} />

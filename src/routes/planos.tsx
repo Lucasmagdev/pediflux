@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Check, ShieldCheck } from "lucide-react";
+import {
+  CalendarCheck,
+  Check,
+  FileText,
+  LineChart,
+  MessageCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { PediFluxSales } from "@/components/public/PediFluxSales";
 import { Logo } from "@/components/pediflux/Logo";
 import { trackCheckout } from "@/components/MetaPixel";
@@ -107,6 +114,89 @@ function PlansPage() {
 
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-5 sm:px-6">
         <PediFluxSales />
+
+        <section
+          aria-labelledby="portal-titulo"
+          className="my-16 overflow-hidden rounded-[2rem] bg-card p-6 shadow-soft sm:p-10"
+        >
+          <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <span className="inline-block rounded-full bg-teal/10 px-3 py-1 text-xs font-bold text-teal">
+                Portal da Família · incluído nos planos Plus e Pro
+              </span>
+              <h2 id="portal-titulo" className="mt-4 text-2xl font-extrabold sm:text-4xl">
+                A mãe acompanha pelo celular. Você recebe menos mensagens.
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Você envia um link seguro e a família abre no celular, sem instalar app.
+              </p>
+              <ul className="mt-6 grid gap-4 text-sm">
+                {[
+                  [
+                    CalendarCheck,
+                    "Próxima consulta à vista",
+                    "A mãe vê data e horário e confirma presença com um toque.",
+                  ],
+                  [
+                    LineChart,
+                    "Curva de crescimento",
+                    "Peso, altura e perímetro cefálico do filho, num gráfico simples.",
+                  ],
+                  [
+                    FileText,
+                    "Exames em PDF",
+                    "Exames e documentos disponíveis quando ela precisar.",
+                  ],
+                  [
+                    MessageCircle,
+                    "Menos perguntas no WhatsApp",
+                    "Data, curva e exames ficam no portal, sem você reenviar.",
+                  ],
+                ].map(([Icon, title, text]) => {
+                  const I = Icon as typeof Check;
+                  return (
+                    <li key={title as string} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
+                        <I className="h-5 w-5" />
+                      </span>
+                      <span className="text-navy">
+                        <strong className="block font-bold">{title as string}</strong>
+                        <span className="text-muted-foreground">{text as string}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Button size="lg" variant="brand" className="mt-8 w-full sm:w-auto" asChild>
+                <a href="#comparar-planos">Quero o portal: ver planos</a>
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-5">
+              {[
+                [
+                  "portal-inicio",
+                  "Início do portal: próxima consulta e botão de confirmar presença",
+                  "",
+                ],
+                ["portal-curva", "Curva de crescimento do peso no portal", "sm:mt-10"],
+                ["portal-consultas", "Lista de consultas no portal", "hidden sm:block"],
+              ].map(([f, alt, extra]) => (
+                <img
+                  key={f}
+                  src={`/media/planos/${f}.webp`}
+                  alt={alt}
+                  width={560}
+                  height={1212}
+                  loading="lazy"
+                  className={cn("w-full rounded-[1.5rem] border border-border shadow-lift", extra)}
+                />
+              ))}
+            </div>
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Telas do portal com dados de exemplo.
+          </p>
+        </section>
 
         <section id="comparar-planos" aria-labelledby="planos-titulo" className="scroll-mt-8">
           <div className="mx-auto max-w-2xl text-center">

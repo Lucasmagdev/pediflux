@@ -391,3 +391,32 @@
     transform: none;
   }
 }
+
+.pf-film-cta {
+  padding: 4px 24px 6px;
+}
+.pf-sign {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 14px;
+  background: #a9f0d7;
+  color: #0e2f3d;
+  padding: 17px 22px;
+  font-size: 16px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+.pf-sign:hover {
+  background: #c4f6e5;
+}
+@media (max-width: 760px) {
+  .pf-film-cta {
+    padding: 4px 12px 4px;
+  }
+  .pf-sign {
+    padding: 16px 18px;
+  }
+}
