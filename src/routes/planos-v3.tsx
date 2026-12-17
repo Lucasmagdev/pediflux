@@ -3,13 +3,12 @@ import { ArrowRight, CalendarDays, Check, ClipboardList, Smartphone } from "luci
 import { Logo } from "@/components/pediflux/Logo";
 import { pageHead } from "@/components/public/seo";
 import { PRICE_FROM } from "@/content/site";
-import { stripOpenBotUtm } from "@/lib/stripOpenBotUtm";
+import { useCleanOpenBotUrl } from "@/hooks/use-clean-openbot-url";
 
 const PLANS = "/planos-v2#comparar-planos";
 const SHOTS = "/media/pediflux-telas";
 
 export const Route = createFileRoute("/planos-v3")({
-  beforeLoad: ({ location }) => stripOpenBotUtm(location.href, "/planos-v3"),
   head: () =>
     pageHead({
       title: "Do histórico espalhado ao prontuário organizado | PediFlux",
@@ -72,6 +71,8 @@ function AppPhone({ className, growth = false }: { className?: string; growth?: 
 }
 
 function OrganizedCarePage() {
+  useCleanOpenBotUrl();
+
   return (
     <div className="min-h-screen bg-[#f7f6ef] text-navy">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
