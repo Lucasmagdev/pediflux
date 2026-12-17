@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, ClipboardList, Smartphone } from "lucide-react";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { ArrowRight, CalendarDays, Check, ClipboardList, Smartphone } from "lucide-react";
 import { Logo } from "@/components/pediflux/Logo";
 import { pageHead } from "@/components/public/seo";
 import { PRICE_FROM } from "@/content/site";
@@ -8,6 +8,17 @@ const PLANS = "/planos-v2#comparar-planos";
 const SHOTS = "/media/pediflux-telas";
 
 export const Route = createFileRoute("/planos-v3")({
+  beforeLoad: ({ location }) => {
+    const url = new URL(location.href, "https://pediflux.com");
+    const params = url.searchParams;
+    if (params.get("utm_source")?.trim().toLowerCase() !== "openbot") return;
+
+    for (const key of [...params.keys()]) {
+      if (key.startsWith("utm_")) params.delete(key);
+    }
+
+    throw redirect({ href: `/planos-v3${url.search}${url.hash}`, replace: true });
+  },
   head: () =>
     pageHead({
       title: "Do histórico espalhado ao prontuário organizado | PediFlux",
@@ -41,10 +52,31 @@ function PlansLink({ label = "Ver planos" }: { label?: string }) {
   return (
     <a
       href={PLANS}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-center font-bold text-white hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#08736f] px-6 py-3 text-center font-bold text-white hover:bg-[#09615e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
     >
       {label} <ArrowRight size={18} aria-hidden="true" />
     </a>
+  );
+}
+
+function AppPhone({ className, growth = false }: { className?: string; growth?: boolean }) {
+  return (
+    <div
+      className={`relative rounded-[1.35rem] border border-white/25 bg-navy p-1.5 shadow-xl sm:rounded-[1.9rem] ${className ?? ""}`}
+    >
+      <img
+        src={`${SHOTS}/${growth ? "m-04-portal-mae-curva" : "m-01-portal-mae-inicio"}.webp`}
+        alt={
+          growth
+            ? "Curva de crescimento da criança no app da família"
+            : "Tela do App da Criança com a próxima consulta e o botão de confirmar presença"
+        }
+        width={640}
+        height={1386}
+        loading={growth ? "lazy" : "eager"}
+        className="block w-full rounded-[1rem] bg-white sm:rounded-[1.5rem]"
+      />
+    </div>
   );
 }
 
@@ -64,16 +96,16 @@ function OrganizedCarePage() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 lg:grid-cols-[1fr_1.12fr] lg:pb-20 lg:pt-16">
+        <section className="mx-auto grid max-w-7xl items-center gap-9 px-5 pb-14 pt-8 sm:px-8 lg:grid-cols-[0.95fr_1.1fr] lg:gap-12 lg:pb-20 lg:pt-14">
           <div>
             <p className="text-sm font-bold text-teal">Para consultórios de pediatria</p>
             <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
               WhatsApp, papel, planilhas. Em quantos lugares está o histórico da criança?
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-navy/80">
-              Quando cada informação fica num lugar, você perde tempo procurando exames, medidas e
-              anotações de consultas anteriores. Com o PediFlux, agenda, prontuário e histórico
-              clínico ficam juntos.
+              A família volta e você precisa procurar o último exame, a medida de meses atrás e o
+              que ficou combinado na consulta anterior. Com o PediFlux, tudo isso fica na ficha da
+              criança, que você abre direto pela agenda.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <PlansLink label={`Ver planos a partir de ${PRICE_FROM}/mês`} />
@@ -81,18 +113,30 @@ function OrganizedCarePage() {
                 Ver como funciona
               </a>
             </div>
+            <p className="mt-4 text-sm font-medium text-navy/75">
+              <Check size={16} aria-hidden="true" className="mr-1 inline text-teal" />
+              Funciona no navegador, no computador e no celular.
+            </p>
           </div>
-          <figure className="min-w-0 rounded-3xl border border-navy/10 bg-white p-3 shadow-xl sm:p-4">
-            <img
-              src={`${SHOTS}/d-04-paciente-resumo.webp`}
-              alt="Ficha de uma criança no PediFlux com resumo clínico, crescimento e sinais vitais"
-              width={1600}
-              height={1000}
-              fetchPriority="high"
-              className="w-full rounded-2xl border border-navy/10"
-            />
-            <figcaption className="px-2 pb-1 pt-3 text-sm font-semibold text-navy/80">
-              Ficha da criança no PediFlux
+          <figure className="min-w-0 rounded-3xl bg-[#dcefeb] px-3 pb-4 pt-4 sm:px-6 sm:pt-7">
+            <div className="grid grid-cols-[minmax(0,1fr)_36%] items-end pb-1 sm:grid-cols-[minmax(0,1fr)_30%]">
+              <div className="col-span-2 col-start-1 row-start-1 self-start rounded-xl border border-navy/10 bg-white p-1.5 shadow-lg sm:rounded-2xl sm:p-2.5">
+                <img
+                  src={`${SHOTS}/d-04-paciente-resumo.webp`}
+                  alt="Ficha de uma criança no PediFlux com resumo clínico, crescimento e sinais vitais"
+                  width={1600}
+                  height={1000}
+                  fetchPriority="high"
+                  className="block w-full rounded-lg border border-navy/10 sm:rounded-xl"
+                />
+              </div>
+              <AppPhone className="col-start-2 row-start-1 mr-1 mt-[42%] sm:mr-3" />
+            </div>
+            <figcaption className="mt-3 flex items-start justify-between gap-3 px-1 text-xs font-semibold text-navy/85 sm:text-sm">
+              <span>Prontuário pediátrico</span>
+              <a href="#app-da-crianca" className="text-right underline underline-offset-4">
+                App da Criança
+              </a>
             </figcaption>
           </figure>
         </section>
@@ -100,7 +144,7 @@ function OrganizedCarePage() {
         <section id="na-pratica" className="scroll-mt-8 bg-white px-5 py-14 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-              No retorno, retome de onde a última consulta parou.
+              Da agenda ao retorno, cada informação na ficha da criança.
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {moments.map(({ icon: Icon, title, text }) => (
@@ -114,26 +158,32 @@ function OrganizedCarePage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 py-14 md:grid-cols-[1fr_auto] sm:py-20">
-          <div>
-            <p className="text-sm font-bold text-teal">Disponível no Plus e no Pro</p>
-            <h2 className="mt-3 max-w-lg text-3xl font-extrabold tracking-tight sm:text-4xl">
-              A família também sabe onde encontrar as informações.
-            </h2>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed text-navy/80">
-              Com o <strong>App da Criança</strong>, os responsáveis veem a próxima consulta,
-              acompanham o crescimento e acessam os exames que você compartilhar. Basta abrir o link
-              no celular.
-            </p>
+        <section id="app-da-crianca" className="scroll-mt-8 px-5 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto grid max-w-5xl items-center gap-8 rounded-3xl bg-[#dcefeb] p-6 sm:p-10 md:grid-cols-[1fr_minmax(0,14rem)] md:gap-12">
+            <div>
+              <p className="text-sm font-bold text-teal">App da Criança · Plus e Pro</p>
+              <h2 className="mt-3 max-w-lg text-3xl font-extrabold tracking-tight sm:text-4xl">
+                A família também sabe onde encontrar as informações.
+              </h2>
+              <ul className="mt-5 space-y-3 text-navy/85">
+                {[
+                  "Ver a próxima consulta e confirmar presença.",
+                  "Acompanhar o crescimento da criança.",
+                  "Acessar os exames que você compartilhar.",
+                ].map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-teal" />
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-navy/80">Basta abrir o link no celular.</p>
+              <div className="mt-6">
+                <PlansLink label="Comparar Plus e Pro" />
+              </div>
+            </div>
+            <AppPhone growth className="mx-auto w-44 sm:w-52" />
           </div>
-          <img
-            src={`${SHOTS}/m-01-portal-mae-inicio.webp`}
-            alt="App da Criança mostrando a próxima consulta e o botão de confirmar presença"
-            width={640}
-            height={1386}
-            loading="lazy"
-            className="mx-auto w-48 rounded-3xl border-4 border-navy bg-white shadow-lg"
-          />
         </section>
 
         <section className="bg-navy px-5 py-14 text-center text-white">
