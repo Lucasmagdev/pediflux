@@ -18,6 +18,7 @@ import { Route as NovaSenhaRouteImport } from './routes/nova-senha'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as ParceirosRouteImport } from './routes/parceiros'
 import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as PlanosClinicasRouteImport } from './routes/planos-clinicas'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -74,6 +75,11 @@ const ParceirosRoute = ParceirosRouteImport.update({
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosClinicasRoute = PlanosClinicasRouteImport.update({
+  id: '/planos-clinicas',
+  path: '/planos-clinicas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/obrigado': typeof ObrigadoRoute
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/planos-clinicas': typeof PlanosClinicasRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/obrigado': typeof ObrigadoRoute
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/planos-clinicas': typeof PlanosClinicasRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/obrigado': typeof ObrigadoRoute
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
+  '/planos-clinicas': typeof PlanosClinicasRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/parceiros'
     | '/planos'
+    | '/planos-clinicas'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/parceiros'
     | '/planos'
+    | '/planos-clinicas'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/parceiros'
     | '/planos'
+    | '/planos-clinicas'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -296,6 +308,7 @@ export interface RootRouteChildren {
   ObrigadoRoute: typeof ObrigadoRoute
   ParceirosRoute: typeof ParceirosRoute
   PlanosRoute: typeof PlanosRoute
+  PlanosClinicasRoute: typeof PlanosClinicasRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
@@ -369,6 +382,13 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/planos'
       preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos-clinicas': {
+      id: '/planos-clinicas'
+      path: '/planos-clinicas'
+      fullPath: '/planos-clinicas'
+      preLoaderRoute: typeof PlanosClinicasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -493,6 +513,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObrigadoRoute: ObrigadoRoute,
   ParceirosRoute: ParceirosRoute,
   PlanosRoute: PlanosRoute,
+  PlanosClinicasRoute: PlanosClinicasRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
