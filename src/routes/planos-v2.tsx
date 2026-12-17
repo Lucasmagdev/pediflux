@@ -8,10 +8,12 @@ import { pageHead } from "@/components/public/seo";
 import { PRICE_FROM, PRICES } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import { stripOpenBotUtm } from "@/lib/stripOpenBotUtm";
 import { cn } from "@/lib/utils";
 
 // Protótipo: telas reais primeiro, vídeo depois. Fora do Google (noindex) até aprovação.
 export const Route = createFileRoute("/planos-v2")({
+  beforeLoad: ({ location }) => stripOpenBotUtm(location.href, "/planos-v2"),
   head: () =>
     pageHead({
       title: "Planos e preços do PediFlux",

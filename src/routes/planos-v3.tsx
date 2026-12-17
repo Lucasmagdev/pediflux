@@ -1,24 +1,15 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Check, ClipboardList, Smartphone } from "lucide-react";
 import { Logo } from "@/components/pediflux/Logo";
 import { pageHead } from "@/components/public/seo";
 import { PRICE_FROM } from "@/content/site";
+import { stripOpenBotUtm } from "@/lib/stripOpenBotUtm";
 
 const PLANS = "/planos-v2#comparar-planos";
 const SHOTS = "/media/pediflux-telas";
 
 export const Route = createFileRoute("/planos-v3")({
-  beforeLoad: ({ location }) => {
-    const url = new URL(location.href, "https://pediflux.com");
-    const params = url.searchParams;
-    if (params.get("utm_source")?.trim().toLowerCase() !== "openbot") return;
-
-    for (const key of [...params.keys()]) {
-      if (key.startsWith("utm_")) params.delete(key);
-    }
-
-    throw redirect({ href: `/planos-v3${url.search}${url.hash}`, replace: true });
-  },
+  beforeLoad: ({ location }) => stripOpenBotUtm(location.href, "/planos-v3"),
   head: () =>
     pageHead({
       title: "Do histórico espalhado ao prontuário organizado | PediFlux",
