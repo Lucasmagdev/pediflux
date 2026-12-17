@@ -19,6 +19,8 @@ import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as ParceirosRouteImport } from './routes/parceiros'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PlanosClinicasRouteImport } from './routes/planos-clinicas'
+import { Route as PlanosV2RouteImport } from './routes/planos-v2'
+import { Route as PlanosV3RouteImport } from './routes/planos-v3'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -80,6 +82,16 @@ const PlanosRoute = PlanosRouteImport.update({
 const PlanosClinicasRoute = PlanosClinicasRouteImport.update({
   id: '/planos-clinicas',
   path: '/planos-clinicas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosV2Route = PlanosV2RouteImport.update({
+  id: '/planos-v2',
+  path: '/planos-v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosV3Route = PlanosV3RouteImport.update({
+  id: '/planos-v3',
+  path: '/planos-v3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -158,6 +170,8 @@ export interface FileRoutesByFullPath {
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
   '/planos-clinicas': typeof PlanosClinicasRoute
+  '/planos-v2': typeof PlanosV2Route
+  '/planos-v3': typeof PlanosV3Route
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -182,6 +196,8 @@ export interface FileRoutesByTo {
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
   '/planos-clinicas': typeof PlanosClinicasRoute
+  '/planos-v2': typeof PlanosV2Route
+  '/planos-v3': typeof PlanosV3Route
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -208,6 +224,8 @@ export interface FileRoutesById {
   '/parceiros': typeof ParceirosRoute
   '/planos': typeof PlanosRoute
   '/planos-clinicas': typeof PlanosClinicasRoute
+  '/planos-v2': typeof PlanosV2Route
+  '/planos-v3': typeof PlanosV3Route
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
@@ -234,6 +252,8 @@ export interface FileRouteTypes {
     | '/parceiros'
     | '/planos'
     | '/planos-clinicas'
+    | '/planos-v2'
+    | '/planos-v3'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -258,6 +278,8 @@ export interface FileRouteTypes {
     | '/parceiros'
     | '/planos'
     | '/planos-clinicas'
+    | '/planos-v2'
+    | '/planos-v3'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -283,6 +305,8 @@ export interface FileRouteTypes {
     | '/parceiros'
     | '/planos'
     | '/planos-clinicas'
+    | '/planos-v2'
+    | '/planos-v3'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/sobre'
@@ -309,6 +333,8 @@ export interface RootRouteChildren {
   ParceirosRoute: typeof ParceirosRoute
   PlanosRoute: typeof PlanosRoute
   PlanosClinicasRoute: typeof PlanosClinicasRoute
+  PlanosV2Route: typeof PlanosV2Route
+  PlanosV3Route: typeof PlanosV3Route
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
@@ -389,6 +415,20 @@ declare module '@tanstack/react-router' {
       path: '/planos-clinicas'
       fullPath: '/planos-clinicas'
       preLoaderRoute: typeof PlanosClinicasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos-v2': {
+      id: '/planos-v2'
+      path: '/planos-v2'
+      fullPath: '/planos-v2'
+      preLoaderRoute: typeof PlanosV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos-v3': {
+      id: '/planos-v3'
+      path: '/planos-v3'
+      fullPath: '/planos-v3'
+      preLoaderRoute: typeof PlanosV3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -514,6 +554,8 @@ const rootRouteChildren: RootRouteChildren = {
   ParceirosRoute: ParceirosRoute,
   PlanosRoute: PlanosRoute,
   PlanosClinicasRoute: PlanosClinicasRoute,
+  PlanosV2Route: PlanosV2Route,
+  PlanosV3Route: PlanosV3Route,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
